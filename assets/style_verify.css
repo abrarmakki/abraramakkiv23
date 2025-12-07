@@ -1,0 +1,335 @@
+* {
+  font-family: 'Almarai', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  
+}
+
+body{
+    
+    min-height: 100vh;
+    background: linear-gradient(90deg,#e2e2e2,#b4ebff);
+}
+
+.page{
+  min-height: calc(100vh - 90px); 
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding: 20px 0;
+}
+
+
+/* تسجيل الدخول وانشاء الحساب */
+
+.container{
+    position: relative;
+    width: 850px;
+    height: 550px;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 0 30px rgba(0,0,0,.2);
+    margin: 20px;
+    overflow: hidden;
+}
+
+.from-box{
+
+    position: absolute;
+  right: 0;
+    width: 50%;
+    height: 100%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    color: #333;
+    text-align: center;
+    padding: 40px;
+     z-index: 1;
+     transition: .6s ease-in-out 1.2s, visibility 0s 1s;
+}
+
+
+form{
+    
+    width: 100%;
+}
+
+.container h1{
+    font-size: 36px;
+    margin: -10px 0;
+}
+
+.input-box{
+
+    position: relative;
+    margin: 30px 0;
+
+}
+
+.input-box input{
+
+    width: 100%;
+    padding: 13px 50px 13px 20px;
+    background: #eee;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+}
+
+.input-box input ::placeholder{
+
+    color: #888;
+    font-weight: 400;
+
+}
+
+.input-box i{
+
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+
+
+.btn{
+
+    width: 100%;
+    height: 48px;
+    background: #61d5ff;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 0 10px rgba(0,0,0,.1);
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn_link{
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  width:50%;
+  height:48px;
+  line-height:48px;   /* يخلي النص بالنص عموديًا */
+  cursor:pointer;
+  font-size:14px;
+  color:#333;
+  font-weight:600;
+  margin-top:12px;
+  margin-left: 25%;
+}
+.btn_link i{ margin-inline-start:6px; }
+
+
+
+
+.container p{
+
+    font-size: 14.5px;
+    margin: 15px 0;
+
+}
+
+
+.toggle-panel{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+  
+}
+.toggle-box{
+    
+    position: absolute;
+    left: -100%;
+    
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #61d5ff;
+    z-index: 2;
+    border-radius: 0 150px 150px 0;
+    
+}
+
+.toggle-box img{
+    width: 250px;
+    height: 250px;
+}
+
+
+
+
+
+
+/* شاشات التابلت وتحتها */
+@media (max-width: 768px){
+
+  .page{
+    min-height: auto;
+    padding: 16px 0;
+  }
+
+  .container{
+    width: min(100%, 520px);
+    height: auto;
+    margin: 12px;
+    border-radius: 24px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.12);
+  }
+
+  /* خلّي نموذج واحد ياخذ العرض كله */
+  .from-box{
+    position: relative;
+    right: auto;
+    width: 100%;
+    height: auto;
+    padding: 24px 18px;
+    text-align: start;           /* إذا تحبين تبقينه بالمنتصف شيلي هالسطر */
+    transition: none;            /* نقلل الحركة على الموبايل */
+  }
+
+  /* نخفي اللوحة الزرقا بالموبايل (أو تخليها تحت إذا تريدين) */
+  .toggle-panel{ display: none; }
+  .toggle-box{ display: none; }
+
+  .container h1{
+    font-size: 28px;
+    margin: 0 0 8px;
+    text-align: center;
+  }
+
+  .input-box{
+    margin: 18px 0;
+  }
+
+  .input-box input{
+    padding: 12px 44px 12px 14px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .input-box i{
+    right: 14px;
+    font-size: 18px;
+  }
+
+  .btn{
+    height: 44px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .btn_link{
+    width: 100%;
+    height: 44px;
+    line-height: 44px;
+    margin: 10px 0 0;
+    font-size: 14px;
+  }
+
+  .container p{
+    font-size: 14px;
+    margin: 10px 0;
+    text-align: center;
+  }
+
+
+
+  .toggle-panel{ 
+    display: flex; 
+    position: relative;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+  }
+
+  .toggle-box{
+    position: relative;
+    left: 0;
+    top: auto;
+    width: 100%;
+    height: auto;
+    background: none;
+    border-radius: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .toggle-box img{
+    width: 180px;
+    height: auto;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+
+  /* نخلي الصورة أسفل الصفحة */
+  .container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .from-box{
+    order: 1; /* الفورم أولاً */
+  }
+
+  .toggle-panel{
+    order: 2; /* الصورة بعد الفورم */
+  }
+
+}
+
+/* شاشات صغيرة جدًا (موبايلات قديمة) */
+@media (max-width: 480px){
+
+  body{
+    background: #e9f8ff; /* لون أبسط حتى ما يثقل */
+  }
+
+  .container{
+    width: calc(100% - 16px);
+    margin: 8px;
+    border-radius: 18px;
+  }
+
+  .from-box{
+    padding: 18px 14px;
+  }
+
+  .container h1{
+    font-size: 24px;
+  }
+
+  .input-box input{
+    font-size: 14px;
+    padding: 11px 40px 11px 12px;
+  }
+
+  .btn{
+    height: 42px;
+    font-size: 14px;
+  }
+
+  .btn_link{
+    height: 42px;
+    line-height: 42px;
+    font-size: 13px;
+  }
+}

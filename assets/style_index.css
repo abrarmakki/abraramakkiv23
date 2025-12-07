@@ -1,0 +1,175 @@
+*{
+    font-family: 'Almarai', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body{
+    height: 100vh;   
+}
+
+li{
+
+    list-style: none;
+
+}
+
+a{
+    text-decoration: none;
+    color: black;
+    font-size: 1rem;
+}
+
+.logo img{
+    width: 80px;
+    height: 80px;
+    margin-top: 15px;
+}
+
+a:hover{
+    color: #61d5ff;
+}
+
+/* header */
+
+header{
+    position: relative;
+    padding: 0 2rem;
+     z-index: 2000; 
+    
+
+    }
+
+
+
+
+
+.navbar{
+
+    width: 100%;
+    height: 65px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 20px;
+     box-shadow: 0 0 30px rgba(0, 0, 0, .3); 
+}
+
+
+.navbar .links{
+    display: flex;
+    gap: 2rem;
+}
+
+.navbar .toggle_btn{
+    color: aliceblue;
+    font-size: 1rem;
+    cursor: pointer;
+     background-color: #61d5ff;
+     padding: 0.5rem 1rem;
+    border: none;
+    outline: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: scale 0.2 ease;
+    display: none;
+}
+
+.navbar .toggle_btn:active{
+     scale: 0.95;
+}
+
+.login_btn{
+
+    background-color: #61d5ff;
+    color: aliceblue;
+    padding: 0.5rem 1rem;
+    border: none;
+    outline: none;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: scale 0.2 ease;
+}
+
+
+.login_btn:hover{
+
+    scale: 1.03;
+    color: aliceblue;
+}
+
+.login_btn:active{
+    scale: 0.95;
+}
+
+
+/* dropdown menu */
+.dropdown_menu{
+    display: none;
+    position: absolute;
+    right: 2rem;
+    top: 60px;
+    height: 0;
+    width: 300px;
+    background:#61d5ff4a;
+    backdrop-filter: blur(15px);
+    border-radius: 10px;
+    overflow: hidden;
+    transition:  height .2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+}
+
+.dropdown_menu.open{
+    height: 240px;
+}
+
+.dropdown_menu li{
+
+    padding: 0.7rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+
+.dropdown_menu .login_btn{
+
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border-radius: 5px;
+}
+
+
+/* responsive design */
+
+@media(max-width:992px){
+    .navbar .links,
+    .navbar .login_btn{
+        display: none;
+    }
+
+    .navbar .toggle_btn{
+        display: block;
+    }
+
+    .dropdown_menu{
+        display: block;
+    }
+}
+
+@media(max-width:576px){
+
+    .dropdown_menu{
+        left: 2rem;
+        width: unset;
+    }
+}
